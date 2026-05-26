@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แก้ปัญหา Cache</title>
+    <style>
+        body {
+            font-family: 'Sarabun', Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #dc2626;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #1f2937;
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .step {
+            background: #f3f4f6;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #3b82f6;
+            border-radius: 5px;
+        }
+        .step strong {
+            color: #1f2937;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .warning {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .success {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        code {
+            background: #1f2937;
+            color: #10b981;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px 10px 10px 0;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background: #2563eb;
+        }
+        .btn-red {
+            background: #dc2626;
+        }
+        .btn-red:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔧 แก้ปัญหาการแสดงวันที่ "542" แทน "2567"</h1>
+        
+        <div class="success">
+            <strong>✅ ข่าวดี: ฟังก์ชันทำงานถูกต้อง!</strong>
+            <p>จากการทดสอบพบว่าฟังก์ชัน formatThaiDate() แสดงปี "2567" ถูกต้องแล้ว</p>
+            <p><strong>ปัญหาคือ:</strong> Browser Cache หรือไฟล์ CSS/JavaScript เก่าที่ยังค้างอยู่</p>
+        </div>
+
+        <h2>📋 วิธีแก้ปัญหา (ทำตามลำดับ)</h2>
+
+        <div class="step">
+            <strong>ขั้นตอนที่ 1: Hard Refresh</strong>
+            <p>กด <code>Ctrl + F5</code> หรือ <code>Ctrl + Shift + R</code></p>
+            <p style="color: #6b7280; font-size: 14px;">วิธีนี้จะบังคับให้เบราว์เซอร์โหลดไฟล์ใหม่ทั้งหมด</p>
+        </div>
+
+        <div class="step">
+            <strong>ขั้นตอนที่ 2: Clear Browser Cache</strong>
+            <p>1. กด <code>Ctrl + Shift + Delete</code></p>
+            <p>2. เลือก "All time" หรือ "ตั้งแต่เริ่มต้น"</p>
+            <p>3. เลือก "Cached images and files" และ "Cookies"</p>
+            <p>4. กด "Clear data"</p>
+        </div>
+
+        <div class="step">
+            <strong>ขั้นตอนที่ 3: ปิดเบราว์เซอร์แล้วเปิดใหม่</strong>
+            <p>ปิดเบราว์เซอร์ทั้งหมด (ทุก Tab) แล้วเปิดใหม่</p>
+        </div>
+
+        <div class="step">
+            <strong>ขั้นตอนที่ 4: ทดสอบด้วย Incognito Mode</strong>
+            <p>Chrome/Edge: กด <code>Ctrl + Shift + N</code></p>
+            <p>Firefox: กด <code>Ctrl + Shift + P</code></p>
+            <p style="color: #6b7280; font-size: 14px;">Incognito Mode จะไม่ใช้ Cache เก่า</p>
+        </div>
+
+        <div class="step">
+            <strong>ขั้นตอนที่ 5: ลองเปิดด้วย Browser อื่น</strong>
+            <p>ถ้าใช้ Chrome ลองเปิดด้วย Firefox หรือ Edge</p>
+        </div>
+
+        <h2>🔍 ตรวจสอบปัญหา</h2>
+
+        <div class="warning">
+            <strong>⚠️ ถ้ายังแสดง "542" อยู่</strong>
+            <p>ให้ทำดังนี้:</p>
+            <ol style="margin-left: 20px;">
+                <li>กด <code>F12</code> เพื่อเปิด Developer Tools</li>
+                <li>ไปที่ Tab "Console" ดูว่ามี Error สีแดงหรือไม่</li>
+                <li>ไปที่ Tab "Network" แล้วกด Refresh</li>
+                <li>คลิกขวาที่วันที่ที่แสดง "542" แล้วเลือก "Inspect"</li>
+                <li>ดูว่า HTML แสดงอะไร</li>
+            </ol>
+        </div>
+
+        <h2>🔗 ลิงก์ทดสอบ</h2>
+        
+        <a href="http://localhost/e-sarabun/documents/inbox.php" class="btn">
+            📥 กล่องเอกสารเข้า
+        </a>
+        
+        <a href="http://localhost/e-sarabun/check_actual_dates.php" class="btn">
+            📊 ตรวจสอบวันที่จริง
+        </a>
+        
+        <a href="http://localhost/e-sarabun/test_date_display_real.php" class="btn">
+            🧪 ทดสอบการแสดงผล
+        </a>
+
+        <h2>💡 เคล็ดลับเพิ่มเติม</h2>
+        
+        <div class="step">
+            <strong>สำหรับ Chrome:</strong>
+            <p>1. เปิด DevTools (F12)</p>
+            <p>2. คลิกขวาที่ปุ่ม Refresh</p>
+            <p>3. เลือก "Empty Cache and Hard Reload"</p>
+        </div>
+
+        <div class="step">
+            <strong>ตรวจสอบว่าไฟล์ถูกอัพเดทหรือไม่:</strong>
+            <p>1. เปิด <code>documents/inbox.php</code></p>
+            <p>2. ดูที่ส่วน <code>&lt;th class="w-[13%]"&gt;</code></p>
+            <p>3. ถ้ายังเป็น <code>w-[10%]</code> แสดงว่าไฟล์ยังไม่ถูกอัพเดท</p>
+        </div>
+
+        <div class="success">
+            <strong>✅ หลังจากทำตามขั้นตอนแล้ว</strong>
+            <p>วันที่ควรแสดงเป็น "30 พฤศจิกายน 2567" (4 หลัก)</p>
+            <p>ถ้ายังมีปัญหา ให้ส่ง Screenshot หน้าจอพร้อม Developer Console มาให้ดู</p>
+        </div>
+    </div>
+
+    <script>
+        console.log('=== Cache Fix Helper ===');
+        console.log('Current URL:', window.location.href);
+        console.log('Browser:', navigator.userAgent);
+        console.log('Viewport:', window.innerWidth + 'x' + window.innerHeight);
+        console.log('');
+        console.log('📝 คำแนะนำ:');
+        console.log('1. กด Ctrl+F5 เพื่อ Hard Refresh');
+        console.log('2. ลบ Cache ทั้งหมด (Ctrl+Shift+Delete)');
+        console.log('3. ปิดเบราว์เซอร์แล้วเปิดใหม่');
+        console.log('4. ลองเปิดด้วย Incognito Mode');
+    </script>
+</body>
+</html>
